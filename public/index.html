@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD de Pessoas</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f8; }
+    h1 { color: #1f4e79; }
+    form, section { background: white; padding: 16px; border-radius: 8px; margin-bottom: 20px; }
+    .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { padding: 8px 12px; margin: 4px 2px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #dbeafe; }
+  </style>
+</head>
+<body>
+  <h1>Cadastro de Pessoas</h1>
+
+  <form id="formPessoa">
+    <input type="hidden" id="Id">
+    <div class="campos">
+      <label>Nome<input id="Nome" required></label>
+      <label>Nome da mãe<input id="Nome_Mae" required></label>
+      <label>Nome do pai<input id="Nome_Pai" required></label>
+      <label>Nascimento<input id="Nascimento" type="date" required></label>
+      <label>Naturalidade<input id="Naturalidade" required></label>
+      <label>Nacionalidade<input id="Nacionalidade" required></label>
+    </div>
+    <button type="submit">Salvar</button>
+    <button type="button" onclick="limparFormulario()">Limpar</button>
+  </form>
+
+  <section>
+    <h2>Listagem de registros</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Nome</th><th>Nome da mãe</th><th>Nome do pai</th>
+          <th>Nascimento</th><th>Naturalidade</th><th>Nacionalidade</th><th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="lista"></tbody>
+    </table>
+  </section>
+
+  <script>
+    const form = document.getElementById("formPessoa");
+
+    async function listar() {
+      const resposta = await fetch("/api/pessoas");
+      const pessoas = await resposta.json();
+      const lista = document.getElementById("lista");
+      lista.innerHTML = "";
+
+      pessoas.forEach(pessoa => {
+        const linha = document.createElement("tr");
+        linha.innerHTML = `
+          <td>${pessoa.Id}</td>
+          <td>${pessoa.Nome}</td>
+          <td>${pessoa.Nome_Mae}</td>
+          <td>${pessoa.Nome_Pai}</td>
+          <td>${pessoa.Nascimento}</td>
+          <td>${pessoa.Naturalidade}</td>
+          <td>${pessoa.Nacionalidade}</td>
+          <td>
+            <button type="button" onclick="editar(${pessoa.Id})">Editar</button>
+            <button type="button" onclick="excluir(${pessoa.Id})">Excluir</button>
+          </td>`;
+        lista.appendChild(linha);
+      });
+    }
+
+    form.addEventListener("submit", async evento => {
+      evento.preventDefault();
+      const id = document.getElementById("Id").value;
+      const pessoa = {
+        Nome: document.getElementById("Nome").value,
+        Nome_Mae: document.getElementById("Nome_Mae").value,
+        Nome_Pai: document.getElementById("Nome_Pai").value,
+        Nascimento: document.getElementById("Nascimento").value,
+        Naturalidade: document.getElementById("Naturalidade").value,
+        Nacionalidade: document.getElementById("Nacionalidade").value
+      };
+
+      await fetch(id ? `/api/pessoas/${id}` : "/api/pessoas", {
+        method: id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(pessoa)
+      });
+
+      limparFormulario();
+      listar();
+    });
+
+    async function editar(id) {
+      const resposta = await fetch(`/api/pessoas/${id}`);
+      const pessoa = await resposta.json();
+      document.getElementById("Id").value = pessoa.Id;
+      document.getElementById("Nome").value = pessoa.Nome;
+      document.getElementById("Nome_Mae").value = pessoa.Nome_Mae;
+      document.getElementById("Nome_Pai").value = pessoa.Nome_Pai;
+      document.getElementById("Nascimento").value = pessoa.Nascimento;
+      document.getElementById("Naturalidade").value = pessoa.Naturalidade;
+      document.getElementById("Nacionalidade").value = pessoa.Nacionalidade;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function excluir(id) {
+      if (confirm("Deseja excluir este registro?")) {
+        await fetch(`/api/pessoas/${id}`, { method: "DELETE" });
+        listar();
+      }
+    }
+
+    function limparFormulario() {
+      form.reset();
+      document.getElementById("Id").value = "";
+    }
+
+    listar();
+  </script>
+</body>
+</html>
