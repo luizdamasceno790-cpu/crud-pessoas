@@ -45,93 +45,84 @@
     "Nacionalidade": "Brasileira"
   },
   {
-    "Id": 6,
-    "Nome_Pai": "Carlos Felipe Damasceno",
-    "Nascimento": "1998-01-10",
-    "Nacionalidade": "Brasileira",
-    "Naturalidade": "Belo Horizonte/MG",
-    "Nome": "Luiz Felipe Santos Damasceno",
-    "Nome_Mae": "Ana Santos Damasceno"
-  },
-  {
     "Id": 7,
-    "Nome_Pai": "Jos� Damasceno",
-    "Nascimento": "1996-03-15",
-    "Nacionalidade": "Brasileira",
-    "Naturalidade": "Betim/MG",
     "Nome": "Lucas Fernando Silva Damasceno",
-    "Nome_Mae": "Maria Silva Damasceno"
+    "Nome_Mae": "Maria Silva Damasceno",
+    "Nome_Pai": "José Damasceno",
+    "Nascimento": "1996-03-15",
+    "Naturalidade": "Betim/MG",
+    "Nacionalidade": "Brasileira"
   },
   {
     "Id": 8,
+    "Nome": "Laura Flávia Souza Dias",
+    "Nome_Mae": "Patrícia Souza Dias",
     "Nome_Pai": "Roberto Dias",
     "Nascimento": "1992-07-22",
-    "Nacionalidade": "Brasileira",
     "Naturalidade": "Contagem/MG",
-    "Nome": "Laura Fl�via Souza Dias",
-    "Nome_Mae": "Patr�cia Souza Dias"
+    "Nacionalidade": "Brasileira"
   },
   {
     "Id": 9,
+    "Nome": "Luana Freitas Santos Duarte",
+    "Nome_Mae": "Juliana Santos Duarte",
     "Nome_Pai": "Paulo Duarte",
     "Nascimento": "2000-09-08",
-    "Nacionalidade": "Brasileira",
-    "Naturalidade": "Ribeir�o das Neves/MG",
-    "Nome": "Luana Freitas Santos Duarte",
-    "Nome_Mae": "Juliana Santos Duarte"
+    "Naturalidade": "Ribeirão das Neves/MG",
+    "Nacionalidade": "Brasileira"
   },
   {
     "Id": 10,
-    "Nome_Pai": "Ant�nio Dornelas",
+    "Nome": "Leandro Fábio Souza Dornelas",
+    "Nome_Mae": "Sônia Souza Dornelas",
+    "Nome_Pai": "Antônio Dornelas",
     "Nascimento": "1989-11-30",
-    "Nacionalidade": "Brasileira",
     "Naturalidade": "Nova Lima/MG",
-    "Nome": "Leandro F�bio Souza Dornelas",
-    "Nome_Mae": "S�nia Souza Dornelas"
+    "Nacionalidade": "Brasileira"
   },
   {
     "Id": 11,
+    "Nome": "Lívia Fabiana Silva Drumond",
+    "Nome_Mae": "Helena Silva Drumond",
     "Nome_Pai": "Pedro Drumond",
     "Nascimento": "1994-05-17",
-    "Nacionalidade": "Brasileira",
     "Naturalidade": "Belo Horizonte/MG",
-    "Nome": "L�via Fabiana Silva Drumond",
-    "Nome_Mae": "Helena Silva Drumond"
+    "Nacionalidade": "Brasileira"
   },
   {
     "Id": 12,
+    "Nome": "Luis Fernando Santos Diniz",
+    "Nome_Mae": "Célia Santos Diniz",
     "Nome_Pai": "Marcos Diniz",
     "Nascimento": "1987-12-03",
-    "Nacionalidade": "Brasileira",
-    "Naturalidade": "S�o Paulo/SP",
-    "Nome": "Luis Fernando Santos Diniz",
-    "Nome_Mae": "C�lia Santos Diniz"
+    "Naturalidade": "São Paulo/SP",
+    "Nacionalidade": "Brasileira"
   },
   {
     "Id": 13,
+    "Nome": "LXrX FrXnciscX SouzX DelgXdo",
+    "Nome_Mae": "Rosa Souza Delgado",
     "Nome_Pai": "Fernando Delgado",
     "Nascimento": "1999-04-26",
-    "Nacionalidade": "Brasileira",
-    "Naturalidade": "Uberl�ndia/MG",
-    "Nome": "Lara Francisca Souza Delgado",
-    "Nome_Mae": "Rosa Souza Delgado"
+    "Naturalidade": "Uberlândia/MG",
+    "Nacionalidade": "Brasileira"
   },
   {
     "Id": 14,
+    "Nome": "Luísa Fátima Santos Dantas",
+    "Nome_Mae": "Carla Santos Dantas",
     "Nome_Pai": "Eduardo Dantas",
     "Nascimento": "1991-08-19",
-    "Nacionalidade": "Brasileira",
     "Naturalidade": "Salvador/BA",
-    "Nome": "Lu�sa F�tima Santos Dantas",
-    "Nome_Mae": "Carla Santos Dantas"
+    "Nacionalidade": "Brasileira"
   },
   {
     "Id": 15,
-    "Nome_Pai": "Jo�o Duarte",
-    "Nascimento": "1985-02-14",
-    "Nacionalidade": "Brasileira",
-    "Naturalidade": "Curitiba/PR",
     "Nome": "Leonardo Felipe Silva Duarte",
-    "Nome_Mae": "Marta Silva Duarte"
+    "Nome_Mae": "Marta Silva Duarte",
+    "Nome_Pai": "João Duarte",
+    "Nascimento": "1985-02-14",
+    "Naturalidade": "Curitiba/PR",
+    "Nacionalidade": "Brasileira"
   }
 ]
